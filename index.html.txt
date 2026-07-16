@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEFT Tapping — Cari & Tap dengan Afirmasi Ikhlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f6f3fe;
+            color: #1e1a2b;
+            padding: 24px 20px 60px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .app {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(99, 73, 146, 0.15);
+            padding: 32px 32px 40px;
+        }
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            gap: 12px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .header-left .logo {
+            font-size: 34px;
+            line-height: 1;
+        }
+        .header-left h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #6c4a9e, #a17ac4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-left .badge {
+            font-size: 13px;
+            font-weight: 600;
+            background: #ede8f7;
+            color: #5e3e8a;
+            padding: 4px 14px;
+            border-radius: 40px;
+            -webkit-text-fill-color: #5e3e8a;
+        }
+        .header-right {
+            font-size: 14px;
+            color: #6b5f7e;
+            background: #f3effa;
+            padding: 6px 18px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: #f1edf8;
+            border-radius: 60px;
+            padding: 5px;
+            margin-bottom: 28px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 14px 8px;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            background: transparent;
+            color: #5d4e73;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+        }
+        .tab-btn .emoji {
+            font-size: 22px;
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: #452b6b;
+            box-shadow: 0 6px 20px rgba(99, 73, 146, 0.18);
+        }
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .panel {
+            display: none;
+            animation: fadeUp 0.4s ease forwards;
+        }
+        .panel.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .panel-hero {
+            background: linear-gradient(145deg, #f8f5ff, #ede6fa);
+            border-radius: 28px;
+            padding: 22px 28px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .panel-hero .text h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d1d44;
+            margin-bottom: 2px;
+        }
+        .panel-hero .text p {
+            color: #4f3d68;
+            font-size: 14px;
+            max-width: 480px;
+            line-height: 1.5;
+        }
+        .panel-hero .icon-big {
+            font-size: 44px;
+            line-height: 1;
+            opacity: 0.8;
+        }
+        .search-wrap {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .search-wrap input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 18px;
+            border-radius: 60px;
+            border: 2px solid #e5daf2;
+            font-size: 15px;
+            font-family: inherit;
+            background: #faf8ff;
+            transition: 0.2s;
+            outline: none;
+        }
+        .search-wrap input:focus {
+            border-color: #a585cc;
+            box-shadow: 0 0 0 4px rgba(165, 133, 204, 0.15);
+            background: #ffffff;
+        }
+        .search-wrap input::placeholder {
+            color: #9a88b0;
+        }
+        .search-wrap .clear-btn {
+            background: #ede6fa;
+            border: none;
+            border-radius: 60px;
+            padding: 0 20px;
+            font-weight: 600;
+            color: #5e3e8a;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.15s;
+            font-family: inherit;
+        }
+        .search-wrap .clear-btn:hover {
+            background: #d8cee9;
+        }
+        .search-status {
+            font-size: 14px;
+            color: #6b5f7e;
+            margin: -6px 0 14px 4px;
+        }
+        .issues-wrap {
+            background: #faf8ff;
+            border-radius: 24px;
+            padding: 20px 24px;
+            border: 1px solid #ede6fa;
+            margin-bottom: 20px;
+        }
+        .issues-wrap .head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .issues-wrap .head h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #2d1d44;
+        }
+        .issues-wrap .head .count {
+            background: #d8cee9;
+            border-radius: 40px;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3f2a5a;
+            line-height: 26px;
+        }
+        .issues-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+        .issues-grid .tag {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 6px 16px 6px 14px;
+            font-size: 14px;
+            color: #3f2a5a;
+            border: 1px solid #e5daf2;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .issues-grid .tag:hover {
+            border-color: #b397d6;
+            background: #f5effc;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 73, 146, 0.08);
+        }
+        .issues-grid .tag.hidden {
+            display: none;
+        }
+        .no-result {
+            padding: 20px 0 10px;
+            text-align: center;
+            color: #8a7a9e;
+            font-size: 15px;
+            width: 100%;
+        }
+        .kondisi-section {
+            margin: 28px 0 20px;
+            background: #faf8ff;
+            border-radius: 24px;
+            padding: 20px 24px;
+            border: 1px solid #ede6fa;
+        }
+        .kondisi-section .head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .kondisi-section .head h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d1d44;
+        }
+        .kondisi-section .head .count {
+            background: #d8cee9;
+            border-radius: 40px;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3f2a5a;
+            line-height: 26px;
+        }
+        .kondisi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .kondisi-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 16px 18px 18px;
+            border: 1px solid #e8def5;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .kondisi-card:hover {
+            border-color: #b397d6;
+            box-shadow: 0 4px 16px rgba(99, 73, 146, 0.08);
+        }
+        .kondisi-card .title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #2d1d44;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .kondisi-card .title .icon {
+            font-size: 22px;
+        }
+        .kondisi-card .preview {
+            font-size: 13px;
+            color: #6b5f7e;
+            line-height: 1.4;
+        }
+        .kondisi-card .preview strong {
+            color: #452b6b;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 26, 43, 0.6);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 32px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px 32px 28px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
+            animation: modalIn 0.3s ease;
+            position: relative;
+        }
+        @keyframes modalIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-box .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: #f1edf8;
+            border: none;
+            border-radius: 40px;
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #4f3d68;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-box .close-btn:hover {
+            background: #d8cee9;
+        }
+        .modal-box .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d1d44;
+            margin-bottom: 4px;
+            padding-right: 40px;
+        }
+        .modal-box .modal-sub {
+            font-size: 14px;
+            color: #6b5f7e;
+            margin-bottom: 18px;
+        }
+        .modal-box .modal-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 10px 0 16px;
+        }
+        .modal-box .modal-steps .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #faf8ff;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border-left: 4px solid #a585cc;
+        }
+        .modal-box .modal-steps .step-item .num {
+            font-weight: 700;
+            font-size: 14px;
+            color: #a585cc;
+            min-width: 28px;
+            flex-shrink: 0;
+        }
+        .modal-box .modal-steps .step-item .text {
+            font-size: 14px;
+            color: #2d1d44;
+            line-height: 1.6;
+        }
+        .modal-box .modal-steps .step-item .text strong {
+            color: #452b6b;
+        }
+        .modal-box .modal-affirm {
+            background: #f5effc;
+            border-radius: 14px;
+            padding: 16px 18px;
+            font-size: 15px;
+            color: #3f2a5a;
+            font-style: italic;
+            border-left: 4px solid #b397d6;
+            margin-top: 6px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .modal-box .modal-affirm strong {
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            .app {
+                padding: 18px 14px 24px;
+                border-radius: 28px;
+            }
+            .header-left h1 {
+                font-size: 20px;
+            }
+            .tab-btn {
+                font-size: 14px;
+                padding: 10px 4px;
+            }
+            .tab-btn .emoji {
+                font-size: 18px;
+            }
+            .panel-hero {
+                padding: 18px 18px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .panel-hero .icon-big {
+                font-size: 36px;
+            }
+            .kondisi-grid {
+                grid-template-columns: 1fr;
+            }
+            .issues-wrap {
+                padding: 16px 14px;
+            }
+            .kondisi-section {
+                padding: 16px 14px;
+            }
+            .modal-box {
+                padding: 24px 18px 20px;
+                margin: 10px;
+            }
+            .modal-box .modal-title {
+                font-size: 19px;
+            }
+            .search-wrap input {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+            .search-wrap .clear-btn {
+                padding: 0 14px;
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 440px) {
+            .header-left {
+                flex-wrap: wrap;
+            }
+            .header-right {
+                font-size: 12px;
+                padding: 4px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="header">
+            <div class="header-left">
+                <span class="logo">🌀</span>
+                <h1>HEFT Tapping</h1>
+                <span class="badge">#cari & tap</span>
+            </div>
+            <div class="header-right">
+                <span>✨</span> klik masalah → langkah jelas
+            </div>
+        </header>
+
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="emosi" role="tab" aria-selected="true">
+                <span class="emoji">💆</span> Tapping Emosi
+            </button>
+            <button class="tab-btn" data-tab="fisik" role="tab" aria-selected="false">
+                <span class="emoji">💪</span> Tapping Fisik
+            </button>
+        </div>
+
+        <!-- PANEL EMOSI -->
+        <div class="panel active" id="panel-emosi" role="tabpanel">
+            <div class="panel-hero">
+                <div class="text">
+                    <h2>☯️ HEFT Tapping Emosi</h2>
+                    <p>Cari masalah emosi Anda, klik untuk melihat langkah-langkah tapping yang jelas dan mudah diikuti, serta afirmasi untuk mengikhlaskan.</p>
+                </div>
+                <div class="icon-big">🌊</div>
+            </div>
+            <div class="search-wrap">
+                <input type="text" id="searchEmosi" placeholder="Cari emosi ... (contoh: marah, cemas, sedih)" />
+                <button class="clear-btn" id="clearEmosi">✕ Reset</button>
+            </div>
+            <div class="search-status" id="statusEmosi">Menampilkan semua masalah emosi</div>
+            <div class="issues-wrap">
+                <div class="head">
+                    <h3>🌱 Daftar Masalah Emosi</h3>
+                    <span class="count" id="countEmosi">0</span>
+                </div>
+                <div class="issues-grid" id="gridEmosi"></div>
+            </div>
+            <div class="kondisi-section">
+                <div class="head">
+                    <h3>💢 Panduan Cepat 5 Emosi Utama</h3>
+                    <span class="count">klik untuk detail</span>
+                </div>
+                <div class="kondisi-grid" id="kondisiEmosiGrid"></div>
+            </div>
+        </div>
+
+        <!-- PANEL FISIK -->
+        <div class="panel" id="panel-fisik" role="tabpanel">
+            <div class="panel-hero">
+                <div class="text">
+                    <h2>💪 HEFT Tapping Fisik</h2>
+                    <p>Cari keluhan fisik Anda, klik untuk melihat panduan tapping yang tepat dan terperinci, serta afirmasi untuk mengikhlaskan.</p>
+                </div>
+                <div class="icon-big">⚡</div>
+            </div>
+            <div class="search-wrap">
+                <input type="text" id="searchFisik" placeholder="Cari fisik ... (contoh: pinggang, kepala, sendi)" />
+                <button class="clear-btn" id="clearFisik">✕ Reset</button>
+            </div>
+            <div class="search-status" id="statusFisik">Menampilkan semua masalah fisik</div>
+            <div class="issues-wrap">
+                <div class="head">
+                    <h3>🫀 Daftar Masalah Fisik</h3>
+                    <span class="count" id="countFisik">0</span>
+                </div>
+                <div class="issues-grid" id="gridFisik"></div>
+            </div>
+            <div class="kondisi-section">
+                <div class="head">
+                    <h3>🦴 Panduan Cepat 5 Fisik Utama</h3>
+                    <span class="count">klik untuk detail</span>
+                </div>
+                <div class="kondisi-grid" id="kondisiFisikGrid"></div>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-box">
+                <button class="close-btn" id="modalClose">✕</button>
+                <div class="modal-title" id="modalTitle">Judul</div>
+                <div class="modal-sub" id="modalSub">Kategori</div>
+                <div class="modal-steps" id="modalSteps"></div>
+                <div class="modal-affirm" id="modalAffirm"></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 32px; border-top: 1px solid #ede6fa; padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 14px; color: #7b6b93;">
+            <span>🌀 HEFT Tapping — <span style="font-weight:500;">self-healing dengan sentuhan</span></span>
+            <span>✨ tap dengan penuh kesadaran &amp; kasih sayang</span>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+
+            // ─── AFIRMASI ───────────────────────────────────────────────────
+            const AFIRMASI_EMOSI = 'Dengan setiap tap, saya dengan ikhlas melepaskan emosi ini. Saya memilih untuk percaya pada diri sendiri dan membiarkan perasaan ini pergi dengan damai.';
+            const AFIRMASI_FISIK = 'Dengan setiap tap, saya dengan ikhlas melepaskan ketidaknyamanan fisik ini. Saya memercayai tubuh saya untuk menyembuhkan dirinya sendiri dan melepaskan rasa sakit ini dengan penuh kesadaran.';
+
+            // ─── DATA MASALAH ────────────────────────────────────────────
+
+            // Data emosi: { label, icon, steps, affirmation }
+            const emosiData = [{
+                label: 'Cemas',
+                icon: '😰',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan kecemasan ini."',
+                    'Ketuk lembut pada pangkal alis, dekat batang hidung, untuk menenangkan pikiran yang berlebihan.',
+                    'Ketuk pada ujung luar mata (samping) untuk mengurangi ketegangan akibat kekhawatiran.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk melepaskan tekanan.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka hati untuk ketenangan.',
+                    'Ketuk di bawah ketiak (kurang lebih 10 cm) untuk melepaskan kecemasan sosial.',
+                    'Ketuk pada puncak kepala, rasakan ketenangan menyebar ke seluruh tubuh.'
+                ]
+            }, {
+                label: 'Kemarahan',
+                icon: '😡',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan amarah ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu, fokus untuk meluruhkan kemarahan yang terpendam.',
+                    'Ketuk pada pertemuan tulang selangka di dada, ubah amarah menjadi kekuatan positif.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan di dada.',
+                    'Ketuk pada puncak kepala untuk mengintegrasikan ketenangan.'
+                ]
+            }, {
+                label: 'Kesedihan',
+                icon: '😢',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan kesedihan ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, izinkan air mata mengalir jika perlu.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, lepaskan luka emosional yang dalam.',
+                    'Ketuk di bawah ketiak untuk melepaskan sesak di dada akibat kesedihan.',
+                    'Ketuk pada puncak kepala, rasakan kelegaan menyebar.'
+                ]
+            }, {
+                label: 'Ketakutan',
+                icon: '😨',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan ketakutan ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran yang memicu rasa takut.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka hati untuk keberanian.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan fisik akibat rasa takut.',
+                    'Ketuk pada puncak kepala, visualisasikan diri Anda berani dan percaya diri.'
+                ]
+            }, {
+                label: 'Stres',
+                icon: '🤯',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan stres ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran yang kacau.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan di pelipis.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka dada dan tarik napas dalam.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, rasakan kedamaian menyebar dari puncak kepala.'
+                ]
+            }, {
+                label: 'Depresi',
+                icon: '😔',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya berharga dan saya melepaskan beban ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, lepaskan beban berat.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka hati untuk penerimaan.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, visualisasikan cahaya masuk ke dalam diri.'
+                ]
+            }, {
+                label: 'Frustasi',
+                icon: '😩',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan frustasi ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu, lepaskan kekesalan.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka dada dan tarik napas lega.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, tenangkan pikiran dan lihat peluang.'
+                ]
+            }, {
+                label: 'Rasa Bersalah',
+                icon: '💔',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya memaafkan diri saya sendiri."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas, lepaskan rasa bersalah.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka hati untuk memaafkan diri.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, rasakan penerimaan diri.'
+                ]
+            }, {
+                label: 'Khawatir',
+                icon: '😟',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya melepaskan kekhawatiran ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran yang berlebihan.',
+                    'Ketuk pada ujung luar mata untuk melepaskan ketegangan akibat kekhawatiran.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka hati untuk percaya pada proses kehidupan.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, fokus pada saat ini.'
+                ]
+            }, {
+                label: 'Trauma',
+                icon: '😖',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya aman sekarang."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, lepaskan luka lama.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan tubuh.',
+                    'Ketuk pada puncak kepala, integrasikan kedamaian.'
+                ]
+            }, {
+                label: 'Fobia',
+                icon: '😵',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya lebih kuat dari ketakutan ini."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran irasional.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada, buka hati untuk keberanian.',
+                    'Ketuk di bawah ketiak untuk melepaskan respons takut fisik.',
+                    'Ketuk pada puncak kepala, visualisasikan diri Anda bebas.'
+                ]
+            }];
+
+            // Tambahan emosi lain dengan langkah default 9 titik
+            const tambahanEmosi = [
+                'Berpikir berlebihan', 'Gugup', 'Kebencian', 'Rendah diri', 'Kelelahan emosi',
+                'Rasa sakit batin', 'Arogansi', 'Mati rasa emosi', 'Ngidam', 'Obsesi',
+                'Delirium', 'Over confidence', 'Curiga berlebihan', 'Shizofrenia', 'Ketagihan',
+                'Keinginan memaksa', 'Hubungan bermasalah', 'Kegagalan', 'Harapan rendah',
+                'Anak rewel', 'Halangan batin', 'Kerisauan', 'Melamun berlebihan', 'Memalukan',
+                'Perasaan mengganjal', 'Berat hati', 'Sensasi psikis', 'Stop merokok',
+                'Trauma masa lalu', 'Khawatir rendah', 'Kesendirian', 'Ketidak-toleran'
+            ];
+            const defaultStepsEmosi = [
+                'Tap lembut pada sisi tangan (area kelingking) sambil mengucapkan afirmasi.',
+                'Ketuk lembut pada pangkal alis, dekat batang hidung.',
+                'Ketuk pada ujung luar mata (samping).',
+                'Ketuk di bawah mata, sejajar dengan pupil.',
+                'Ketuk di area antara hidung dan bibir atas.',
+                'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                'Ketuk pada pertemuan tulang selangka di dada.',
+                'Ketuk di bawah ketiak (kurang lebih 10 cm).',
+                'Ketuk pada puncak kepala.'
+            ];
+            tambahanEmosi.forEach(label => {
+                if (!emosiData.find(d => d.label === label)) {
+                    emosiData.push({
+                        label: label,
+                        icon: '💭',
+                        steps: defaultStepsEmosi
+                    });
+                }
+            });
+
+            // Data fisik
+            const fisikData = [{
+                label: 'Sakit Pinggang',
+                icon: '🦴',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi penyembuhan.',
+                    'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk menyeimbangkan energi.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk membuka aliran energi ke punggung.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan di sisi tubuh.',
+                    'Ketuk pada puncak kepala, bayangkan energi hangat mengalir ke pinggang.'
+                ]
+            }, {
+                label: 'Sakit Kepala',
+                icon: '🤕',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk meredakan tegangan di dahi.',
+                    'Ketuk pada ujung luar mata untuk mengurangi tekanan di pelipis.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk meredakan nyeri di belakang mata.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan aliran energi.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala untuk menyeimbangkan energi di seluruh kepala.'
+                ]
+            }, {
+                label: 'Migren',
+                icon: '🧠',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk meredakan denyut.',
+                    'Ketuk pada ujung luar mata untuk mengurangi sensitivitas cahaya.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk meredakan tekanan di mata.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk menenangkan sistem saraf.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, rasakan kelegaan menyebar.'
+                ]
+            }, {
+                label: 'Nyeri Sendi',
+                icon: '🦵',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan sistem kekebalan.',
+                    'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk menyeimbangkan energi.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan sirkulasi ke sendi.',
+                    'Ketuk di bawah ketiak untuk membantu drainase limfatik dan mengurangi bengkak.',
+                    'Ketuk pada puncak kepala, kirimkan sinyal relaksasi ke seluruh sendi.'
+                ]
+            }, {
+                label: 'Asma / Sesak',
+                icon: '🫁',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk menyeimbangkan energi.',
+                    'Ketuk di area antara hidung dan bibir atas untuk membuka saluran hidung.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk membuka dada dan menarik napas dalam.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan otot pernapasan.',
+                    'Ketuk pada puncak kepala, visualisasikan paru-paru yang sehat dan lega.'
+                ]
+            }, {
+                label: 'Masalah Pencernaan',
+                icon: '🫃',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk menyeimbangkan energi di perut bagian atas.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu untuk merilekskan otot kerongkongan.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan aliran energi ke sistem pencernaan.',
+                    'Ketuk di bawah ketiak untuk membantu pergerakan usus dan mengurangi kembung.',
+                    'Ketuk pada puncak kepala, rasakan sistem pencernaan bekerja dengan harmonis.'
+                ]
+            }, {
+                label: 'Sinusitis',
+                icon: '😤',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk meredakan sakit di dahi.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil, untuk mengurangi tekanan di sinus.',
+                    'Ketuk di area antara hidung dan bibir atas untuk membuka saluran pernapasan.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan aliran energi.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, visualisasikan sinus yang terbuka dan lega.'
+                ]
+            }, {
+                label: 'Insomnia',
+                icon: '😴',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) sambil berkata, "Saya siap tidur nyenyak."',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan pikiran.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk merilekskan dada dan menarik napas dalam.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, lepaskan semua pikiran dan siap untuk tidur.'
+                ]
+            }, {
+                label: 'Hipertensi',
+                icon: '🫀',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk membuka dada dan melancarkan aliran darah.',
+                    'Ketuk di bawah ketiak untuk merilekskan otot di sekitar jantung.',
+                    'Ketuk pada puncak kepala, visualisasikan tekanan darah yang stabil dan sehat.'
+                ]
+            }, {
+                label: 'Ambeien',
+                icon: '🩹',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan sirkulasi ke area panggul.',
+                    'Ketuk di bawah ketiak untuk membantu drainase limfatik.',
+                    'Ketuk pada puncak kepala, kirimkan energi penyembuhan ke area yang membutuhkan.'
+                ]
+            }, {
+                label: 'Vertigo',
+                icon: '😵',
+                steps: [
+                    'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi.',
+                    'Ketuk lembut pada pangkal alis untuk menenangkan sistem saraf.',
+                    'Ketuk pada ujung luar mata untuk mengurangi tekanan di sekitar mata.',
+                    'Ketuk di bawah mata, sejajar dengan pupil.',
+                    'Ketuk di area antara hidung dan bibir atas.',
+                    'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                    'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan aliran energi.',
+                    'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                    'Ketuk pada puncak kepala, seimbangkan keseimbangan tubuh.'
+                ]
+            }];
+
+            // Tambahan fisik lain
+            const tambahanFisik = [
+                'Tinnitus', 'Sakit gigi', 'Alergi', 'Demam', 'Rematik', 'Keseleo',
+                'Kesemutan', 'Perut kembung', 'Konstipasi', 'Haid tidak teratur',
+                'ASI / payudara', 'Ginjal', 'Kencing berlebihan', 'Sukar melahirkan',
+                'Hernia', 'Radang sendi', 'Pasca stroke', 'Telapak kaki panas',
+                'Varises', 'Rahang kunci', 'Tuli / bengkak', 'Gangguan mata',
+                'Hidung berdarah', 'Bronkitis', 'Nyeri dada', 'Serangan jantung',
+                'Kaku leher', 'Darah kotor', 'Disfungsi saluran kencing', 'Demam berdarah',
+                'Tetanus', 'Masuk angin', 'Edema', 'Penyakit kuning', 'Tangan gemetar',
+                'Kaki dingin', 'Batu ginjal', 'Sinusitis / polip', 'Jantung berdebar',
+                'Sakit tenggorokan', 'Sariawan', 'Jerawat', 'Mimisan'
+            ];
+            const defaultStepsFisik = [
+                'Tap lembut pada sisi tangan (area kelingking) untuk mengaktifkan energi penyembuhan.',
+                'Ketuk lembut pada pangkal alis untuk merilekskan sistem saraf.',
+                'Ketuk pada ujung luar mata untuk mengurangi ketegangan.',
+                'Ketuk di bawah mata, sejajar dengan pupil, untuk menyeimbangkan energi.',
+                'Ketuk di area antara hidung dan bibir atas.',
+                'Ketuk pada lekukan antara bibir bawah dan dagu.',
+                'Ketuk pada pertemuan tulang selangka di dada untuk melancarkan aliran energi.',
+                'Ketuk di bawah ketiak untuk melepaskan ketegangan.',
+                'Ketuk pada puncak kepala, seimbangkan seluruh tubuh.'
+            ];
+            tambahanFisik.forEach(label => {
+                if (!fisikData.find(d => d.label === label)) {
+                    fisikData.push({
+                        label: label,
+                        icon: '🩺',
+                        steps: defaultStepsFisik
+                    });
+                }
+            });
+
+            // ─── RENDER TAG ──────────────────────────────────────────────
+
+            function renderTags(containerId, data, searchId, statusId, countId, isEmosi) {
+                const container = document.getElementById(containerId);
+                const searchInput = document.getElementById(searchId);
+                const statusEl = document.getElementById(statusId);
+                const countEl = document.getElementById(countId);
+
+                function render() {
+                    const query = searchInput.value.toLowerCase().trim();
+                    const filtered = data.filter(d => d.label.toLowerCase().includes(query));
+                    countEl.textContent = filtered.length;
+
+                    if (filtered.length === 0) {
+                        container.innerHTML = `<div class="no-result">😕 Tidak ditemukan masalah dengan kata "${query}"</div>`;
+                        statusEl.textContent = `Tidak ada hasil untuk "${query}"`;
+                        return;
+                    }
+
+                    let html = '';
+                    filtered.forEach(d => {
+                        const stepsStr = JSON.stringify(d.steps);
+                        html += `<span class="tag" data-label="${d.label}" data-icon="${d.icon}" 
+                                  data-steps="${encodeURIComponent(stepsStr)}">
+                            ${d.icon} ${d.label}
+                        </span>`;
+                    });
+                    container.innerHTML = html;
+                    statusEl.textContent = query ? `Menampilkan ${filtered.length} hasil untuk "${query}"` :
+                        `Menampilkan semua ${filtered.length} masalah`;
+                }
+
+                searchInput.addEventListener('input', render);
+                document.getElementById(searchId === 'searchEmosi' ? 'clearEmosi' : 'clearFisik').addEventListener('click',
+                    function() {
+                        searchInput.value = '';
+                        render();
+                    });
+
+                container.addEventListener('click', function(e) {
+                    const tag = e.target.closest('.tag');
+                    if (!tag) return;
+                    const label = tag.dataset.label;
+                    const icon = tag.dataset.icon || '📌';
+                    const stepsRaw = tag.dataset.steps;
+                    let steps = [];
+                    try { steps = JSON.parse(decodeURIComponent(stepsRaw)); } catch (e) { steps = defaultStepsEmosi; }
+                    openModal(label, icon, steps, isEmosi);
+                });
+
+                render();
+                return { render };
+            }
+
+            // ─── MODAL ───────────────────────────────────────────────────
+
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSub = document.getElementById('modalSub');
+            const modalSteps = document.getElementById('modalSteps');
+            const modalAffirm = document.getElementById('modalAffirm');
+            const modalClose = document.getElementById('modalClose');
+
+            function openModal(label, icon, steps, isEmosi) {
+                modalTitle.textContent = `${icon} ${label}`;
+                const kategori = isEmosi ? 'Emosi' : 'Fisik';
+                modalSub.textContent = `HEFT Tapping • ${kategori}`;
+
+                // Tampilkan langkah-langkah
+                let stepsHtml = '';
+                steps.forEach((step, idx) => {
+                    stepsHtml += `<div class="step-item">
+                        <span class="num">${idx+1}.</span>
+                        <span class="text">${step}</span>
+                    </div>`;
+                });
+                modalSteps.innerHTML = stepsHtml;
+
+                // Tampilkan afirmasi yang sesuai
+                const affirmText = isEmosi ? AFIRMASI_EMOSI : AFIRMASI_FISIK;
+                modalAffirm.innerHTML = `<strong>💬 Afirmasi / Visualisasi :</strong><br>“${affirmText}”`;
+
+                modalOverlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modalOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            modalClose.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) closeModal();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // ─── RENDER KONDISI SPESIFIK ──────────────────────────────
+
+            function renderKondisi(gridId, data, isEmosi) {
+                const grid = document.getElementById(gridId);
+                const top = data.slice(0, 5);
+                let html = '';
+                top.forEach(d => {
+                    const stepsStr = JSON.stringify(d.steps);
+                    const stepsPreview = d.steps.slice(0, 2).join('; ') + (d.steps.length > 2 ? ' …' : '');
+                    html += `<div class="kondisi-card" data-label="${d.label}" data-icon="${d.icon}" 
+                              data-steps="${encodeURIComponent(stepsStr)}">
+                        <div class="title"><span class="icon">${d.icon}</span> ${d.label}</div>
+                        <div class="preview"><strong>Langkah :</strong> ${stepsPreview}</div>
+                    </div>`;
+                });
+                grid.innerHTML = html;
+
+                grid.addEventListener('click', function(e) {
+                    const card = e.target.closest('.kondisi-card');
+                    if (!card) return;
+                    const label = card.dataset.label;
+                    const icon = card.dataset.icon || '📌';
+                    const stepsRaw = card.dataset.steps;
+                    let steps = [];
+                    try { steps = JSON.parse(decodeURIComponent(stepsRaw)); } catch (e) { steps = defaultStepsEmosi; }
+                    openModal(label, icon, steps, isEmosi);
+                });
+            }
+
+            // ─── INIT ───────────────────────────────────────────────────
+
+            renderTags('gridEmosi', emosiData, 'searchEmosi', 'statusEmosi', 'countEmosi', true);
+            renderKondisi('kondisiEmosiGrid', emosiData, true);
+
+            renderTags('gridFisik', fisikData, 'searchFisik', 'statusFisik', 'countFisik', false);
+            renderKondisi('kondisiFisikGrid', fisikData, false);
+
+            // ─── TABS ───────────────────────────────────────────────────
+
+            const tabs = document.querySelectorAll('.tab-btn');
+            const panels = {
+                emosi: document.getElementById('panel-emosi'),
+                fisik: document.getElementById('panel-fisik')
+            };
+
+            function activateTab(tabId) {
+                tabs.forEach(btn => {
+                    const isActive = btn.dataset.tab === tabId;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-selected', isActive);
+                });
+                Object.keys(panels).forEach(key => {
+                    panels[key].classList.toggle('active', key === tabId);
+                });
+            }
+
+            tabs.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    if (tabId) activateTab(tabId);
+                });
+            });
+
+            if (window.location.hash) {
+                const hash = window.location.hash.replace('#', '');
+                if (hash === 'fisik' || hash === 'emosi') activateTab(hash);
+            }
+            window.addEventListener('hashchange', function() {
+                const hash = window.location.hash.replace('#', '');
+                if (hash === 'fisik' || hash === 'emosi') activateTab(hash);
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
